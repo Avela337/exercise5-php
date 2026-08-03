@@ -1,0 +1,92 @@
+# Exercise 5 — Super Globals & PHP/SQL Integration
+
+A small PHP + MySQL project , covering PHP super globals (`$_REQUEST`, `$_SERVER`) and full CRUD (Create, Read, Update, Delete) database operations with XAMPP.
+
+
+
+| `$_REQUEST` super global | `form.html` / `handle1.php` |
+| `$_SERVER` super global | `serverInfo.php` |
+| Connecting PHP to MySQL | `DBConnect.php` |
+| CRUD operations | `crud.php` |
+
+
+### What is CRUD?
+
+**CRUD** stands for the four basic things almost any app does with data:
+
+| Letter | Operation | SQL Command | Example |
+|---|---|---|---|
+| **C** | Create | `INSERT` | Add a new user |
+| **R** | Read | `SELECT` | View all users |
+| **U** | Update | `UPDATE` | Edit a user's email |
+| **D** | Delete | `DELETE` | Remove a user |
+
+
+## Requirements
+
+- [XAMPP](https://www.apachefriends.org/) (or any local PHP + MySQL setup)
+- A code editor (VS Code, GitHub.)
+- A web browser
+
+## Project Structure
+
+```
+Exercise5-simple/
+├── DBConnect.php          # Shared database connection (used by every page)
+├── form.html         # Task 1: contact form
+├── handle1.php        # Task 1: reads form data with $_REQUEST
+├── serverInfo.php   # Task 2: displays $_SERVER details
+├── DBCon3.php    # Task 3: creates the database + users table
+├── crud.php          # Task 4: demonstrates Create, Read, Update, Delete
+└── final/
+    ├── index.php            # Form to add records + table of all records
+    ├── edit.php             # Edit an existing record
+    └── delete.php           # Delete a record
+```
+
+## Setup Guide
+
+### 1. Start XAMPP
+Open the XAMPP Control Panel and start **Apache** and **MySQL** (both rows should turn green).
+
+### 2. Create the database
+This project expects a database called **`names_db`**. 
+1. Go to `http://localhost/phpmyadmin`
+2. Click **New**, name it `names_db`, and click **Create**
+
+### 3. Check your connection settings
+Open `db_connect.php` and confirm these match your setup (the defaults below are standard for XAMPP):
+
+```php
+$host = "localhost";
+$user = "root";
+$pass = "";
+$dbname = "names_db";
+```
+
+### 4. Create the `users` table
+Run `DBCon3.php` once in your browser — it will create the `users` table inside `names_db` and add one sample record.
+
+### 5. Start a local PHP server
+From inside the project folder, run:
+```bash
+php -S localhost:8000
+```
+
+### 6. Try it out
+| Page | URL |
+|---|---|
+| Task 1 — Contact form | `http://localhost:8000/form.html` |
+| Task 2 — Server details | `http://localhost:8000/serverInfo.php` |
+| Task 4 — CRUD demo | `http://localhost:8000/crud.php` |
+| Final project — full app | `http://localhost:8000/final/index.php` |
+
+## Troubleshooting
+
+| Problem | Likely Cause |
+|---|---|
+| `Connection failed` error | MySQL isn't running, or `$user` / `$pass` in `db_connect.php` don't match your setup |
+| `Undefined variable $conn` | The `include` path to `DBConnect.php` is wrong for that file's location |
+| Blank page / nothing loads | Make sure you're visiting the page through `http://localhost:8000/...`, not by double-clicking the file |
+| Table doesn't exist | Run `DBCon3.php` first before visiting other pages |
+
